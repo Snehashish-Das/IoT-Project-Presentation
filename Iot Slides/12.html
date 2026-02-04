@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Prediction &amp; Alert System</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #1a237e;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        background-color: #1a237e;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Header Styling */
+    .header-bar {
+        height: 90px;
+        display: flex;
+        align-items: center;
+        padding: 0 60px;
+        position: relative;
+        z-index: 10;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        background-color: rgba(26, 35, 126, 0.95);
+    }
+    .header-accent {
+        position: absolute;
+        bottom: -1px;
+        left: 60px;
+        width: 100px;
+        height: 4px;
+        background-color: #ff6f00;
+    }
+
+    /* Main Content Area */
+    .flow-wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 60px;
+        position: relative;
+        z-index: 10;
+        gap: 0;
+    }
+
+    /* Card Base */
+    .process-card {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 24px;
+        color: white;
+        position: relative;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Stage 1: Data Fetch */
+    .card-fetch {
+        width: 280px;
+        height: 380px;
+        border-top: 4px solid #00bcd4;
+    }
+
+    /* Stage 2: ML Model */
+    .card-ml {
+        width: 260px;
+        height: 220px;
+        border-top: 4px solid #ffca28;
+        justify-content: center;
+    }
+
+    /* Stage 3: Outputs */
+    .output-column {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        justify-content: center;
+    }
+    .card-console {
+        width: 280px;
+        height: 160px;
+        border-top: 4px solid #f44336;
+        border-left: 4px solid #f44336;
+    }
+    .card-email {
+        width: 280px;
+        height: 160px;
+        border-top: 4px solid #ea4335; /* Gmail Red */
+        border-left: 4px solid #ea4335;
+    }
+
+    /* Typography */
+    .step-number {
+        position: absolute;
+        top: -15px;
+        left: 20px;
+        background-color: #1a237e;
+        border: 1px solid rgba(255,255,255,0.2);
+        color: rgba(255,255,255,0.7);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 14px;
+    }
+    .card-header {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    .list-item {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 10px 12px;
+        background-color: rgba(255,255,255,0.05);
+        border-radius: 8px;
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+    }
+    .list-item i {
+        margin-right: 12px;
+        width: 20px;
+        text-align: center;
+    }
+    
+    /* Animation for connector dots */
+    @keyframes flowAnimation {
+        0% { offset-distance: 0%; }
+        100% { offset-distance: 100%; }
+    }
+
+    /* Footer */
+    .footer-bar {
+        height: 40px;
+        background-color: rgba(0,0,0,0.2);
+        border-top: 1px solid rgba(255,255,255,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 60px;
+        color: rgba(255,255,255,0.6);
+        font-size: 0.8rem;
+    }
+
+    /* Background Pattern */
+    .bg-dots {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0.1;
+        z-index: 0;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<svg class="bg-dots" height="100%" width="100%">
+<pattern height="20" id="dot-pattern" patternunits="userSpaceOnUse" width="20" x="0" y="0">
+<circle cx="2" cy="2" fill="#ffffff" r="1"></circle>
+</pattern>
+<rect fill="url(#dot-pattern)" height="100%" width="100%"></rect>
+</svg>
+<!-- Header -->
+<div class="header-bar">
+<div>
+<h1 class="text-4xl font-bold text-white tracking-wide m-0">Prediction &amp; Alert System</h1>
+<div class="header-accent"></div>
+</div>
+<div class="ml-auto flex items-center gap-3 text-gray-300">
+<i class="fas fa-project-diagram text-orange-500"></i>
+<span class="text-sm font-mono">Workflow Logic</span>
+</div>
+</div>
+<!-- Main Flow -->
+<div class="flow-wrapper">
+<!-- Step 1: Data Fetch -->
+<div class="process-card card-fetch">
+<div class="step-number">1</div>
+<div class="text-center mb-6">
+<i class="fas fa-cloud-download-alt text-cyan-400 text-3xl mb-2"></i>
+<h3 class="card-header m-0">Data Retrieval</h3>
+<p class="text-xs text-gray-400 font-mono">PYTHON SCRIPT</p>
+</div>
+<div class="w-full">
+<div class="list-item">
+<i class="fab fa-python text-yellow-300"></i>
+<p class="m-0">Connects to ThingSpeak</p>
+</div>
+<div class="list-item">
+<i class="fas fa-sync-alt text-blue-300"></i>
+<p class="m-0">Fetches Latest JSON</p>
+</div>
+<div class="list-item">
+<i class="fas fa-table text-gray-300"></i>
+<p class="m-0">Parses Sensor Values</p>
+</div>
+<div class="list-item border border-cyan-500 bg-cyan-900 bg-opacity-20">
+<i class="fas fa-arrow-right text-cyan-400"></i>
+<p class="m-0 text-cyan-200">Pass to Model</p>
+</div>
+</div>
+</div>
+<!-- Connector 1 -->
+<div class="w-20 flex items-center justify-center">
+<svg height="40" viewbox="0 0 80 40" width="80">
+<line marker-end="url(#arrowhead)" stroke="rgba(255,255,255,0.3)" stroke-width="2" x1="0" x2="75" y1="20" y2="20"></line>
+<defs>
+<marker id="arrowhead" markerheight="7" markerwidth="10" orient="auto" refx="9" refy="3.5">
+<polygon fill="rgba(255,255,255,0.3)" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+</defs>
+<circle fill="#00bcd4" r="3">
+<animatemotion dur="1.5s" path="M0,20 L80,20" repeatcount="indefinite"></animatemotion>
+</circle>
+</svg>
+</div>
+<!-- Step 2: ML Model -->
+<div class="process-card card-ml">
+<div class="step-number">2</div>
+<i class="fas fa-brain text-yellow-400 text-5xl mb-4"></i>
+<h3 class="card-header">ML Prediction</h3>
+<p class="text-sm text-gray-300 text-center mb-2">Random Forest Algorithm</p>
+<div class="bg-yellow-900 bg-opacity-30 px-3 py-1 rounded-full border border-yellow-700">
+<span class="text-xs font-mono text-yellow-200">Analyzing Pattern...</span>
+</div>
+</div>
+<!-- Connector 2 (Split) -->
+<div class="w-32 h-full flex items-center justify-center relative">
+<svg height="300" style="overflow: visible;" viewbox="0 0 100 300" width="100%">
+<!-- Path to Console -->
+<path d="M0,150 C50,150 50,50 100,50" fill="none" marker-end="url(#arrowhead)" stroke="rgba(255,255,255,0.3)" stroke-width="2"></path>
+<!-- Path to Email -->
+<path d="M0,150 C50,150 50,250 100,250" fill="none" marker-end="url(#arrowhead)" stroke="rgba(255,255,255,0.3)" stroke-width="2"></path>
+<!-- Label -->
+<rect fill="#1a237e" height="24" rx="4" width="80" x="20" y="138"></rect>
+<text fill="#ff6f00" font-family="Roboto Mono" font-size="10" font-weight="bold" text-anchor="middle" x="60" y="154">FIRE (1)</text>
+<!-- Animated Dots -->
+<circle fill="#f44336" r="3">
+<animatemotion dur="1.5s" path="M0,150 C50,150 50,50 100,50" repeatcount="indefinite"></animatemotion>
+</circle>
+<circle fill="#ea4335" r="3">
+<animatemotion dur="1.5s" path="M0,150 C50,150 50,250 100,250" repeatcount="indefinite"></animatemotion>
+</circle>
+</svg>
+</div>
+<!-- Step 3: Alerts -->
+<div class="output-column">
+<!-- Console Alert -->
+<div class="process-card card-console">
+<div class="step-number" style="background-color: #b71c1c; border-color: #f44336;">3A</div>
+<div class="flex items-center gap-4 mb-2">
+<div class="w-12 h-12 rounded-full bg-red-900 flex items-center justify-center text-red-200">
+<i class="fas fa-terminal text-xl"></i>
+</div>
+<div>
+<h3 class="font-bold text-lg m-0">Console Alert</h3>
+<p class="text-xs text-red-300 font-mono">SYSTEM LOG</p>
+</div>
+</div>
+<div class="mt-2 text-center w-full">
+<p class="m-0 text-sm bg-black bg-opacity-40 p-2 rounded text-green-400 font-mono border border-gray-700 text-left pl-3">
+                    &gt; WARNING: FIRE DETECTED!
+                </p>
+</div>
+</div>
+<!-- Email Alert -->
+<div class="process-card card-email">
+<div class="step-number" style="background-color: #b71c1c; border-color: #ea4335;">3B</div>
+<div class="flex items-center gap-4 mb-2">
+<div class="w-12 h-12 rounded-full bg-red-900 flex items-center justify-center text-red-200 animate-pulse">
+<i class="fas fa-envelope text-xl"></i>
+</div>
+<div>
+<h3 class="font-bold text-lg m-0">Email Alert</h3>
+<p class="text-xs text-red-300 font-mono">SMTP NOTIFICATION</p>
+</div>
+</div>
+<div class="mt-2 text-center bg-red-900 bg-opacity-30 px-3 py-1 rounded-full border border-red-700">
+<i class="fas fa-paper-plane text-xs mr-2 text-white"></i>
+<span class="text-sm font-bold text-white">Sent Automatically</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="footer-bar">
+<div class="flex items-center gap-2">
+<i class="fas fa-code-branch text-orange-500"></i>
+<span class="text-gray-500">|</span>
+<span class="text-white font-bold">Page 12</span>
+</div>
+</div>
+</div>
+</body>
+</html>

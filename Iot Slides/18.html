@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Future Scope</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #1a237e;
+        overflow: hidden;
+        font-family: 'Poppins', sans-serif;
+        color: white;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        background-color: #1a237e;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* Background Pattern */
+    .bg-pattern {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0.05;
+        z-index: 0;
+        pointer-events: none;
+        background-image: 
+            linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+    }
+
+    /* Header Styling */
+    .header-bar {
+        height: 90px;
+        display: flex;
+        align-items: center;
+        padding: 0 60px;
+        position: relative;
+        z-index: 10;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        background-color: rgba(26, 35, 126, 0.95);
+    }
+    .header-accent {
+        position: absolute;
+        bottom: -1px;
+        left: 60px;
+        width: 100px;
+        height: 4px;
+        background-color: #ff6f00;
+    }
+
+    /* Timeline Container */
+    .timeline-wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 0 60px;
+        z-index: 10;
+    }
+
+    /* Main Timeline Line */
+    .timeline-line {
+        position: absolute;
+        left: 60px;
+        right: 60px;
+        top: 50%;
+        height: 4px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 2px;
+        z-index: 0;
+    }
+    .timeline-progress {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 20%; /* Animated or static progress */
+        background-color: #ff6f00;
+        border-radius: 2px;
+        box-shadow: 0 0 10px rgba(255, 111, 0, 0.5);
+    }
+
+    /* Timeline Items Container */
+    .timeline-items {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        position: relative;
+        height: 400px; /* Space for cards up and down */
+    }
+
+    /* Individual Item */
+    .timeline-item {
+        position: relative;
+        width: 18%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Dot on the line */
+    .timeline-dot {
+        width: 20px;
+        height: 20px;
+        background-color: #1a237e;
+        border: 3px solid #fff;
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        transition: all 0.3s ease;
+    }
+
+    /* Connector Line */
+    .connector {
+        position: absolute;
+        left: 50%;
+        width: 2px;
+        background-color: rgba(255, 255, 255, 0.2);
+        z-index: 0;
+    }
+
+    /* Content Card */
+    .roadmap-card {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 20px;
+        border-radius: 12px;
+        width: 100%;
+        position: relative;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+        text-align: center;
+    }
+    .roadmap-card:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: scale(1.05);
+        border-color: rgba(255, 255, 255, 0.3);
+        z-index: 10;
+    }
+
+    /* Positioning: Alternating Top/Bottom */
+    
+    /* Odd Items (Top) */
+    .timeline-item:nth-child(odd) .roadmap-card {
+        margin-bottom: auto; /* Push to top */
+        transform-origin: bottom center;
+    }
+    .timeline-item:nth-child(odd) .connector {
+        bottom: 50%;
+        top: 140px; /* Adjust based on card height */
+        /* To connect properly, let's fix heights */
+        top: auto;
+        bottom: 50%;
+        height: 50px; /* Distance from line to card */
+    }
+    .timeline-item:nth-child(odd) {
+        justify-content: flex-start;
+        padding-bottom: 50px; /* Space for connector */
+    }
+
+    /* Even Items (Bottom) */
+    .timeline-item:nth-child(even) .roadmap-card {
+        margin-top: auto; /* Push to bottom */
+        transform-origin: top center;
+    }
+    .timeline-item:nth-child(even) .connector {
+        top: 50%;
+        height: 50px; /* Distance from line to card */
+    }
+    .timeline-item:nth-child(even) {
+        justify-content: flex-end;
+        padding-top: 50px;
+    }
+
+    /* Card Content Styling */
+    .card-icon-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        margin: 0 auto 15px auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .card-title {
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 8px;
+        color: white;
+    }
+    .card-desc {
+        font-size: 0.8rem;
+        color: #b0bec5;
+        line-height: 1.4;
+    }
+
+    /* Specific Colors per Step */
+    /* Step 1 */
+    .item-1 .timeline-dot { border-color: #2979ff; box-shadow: 0 0 10px rgba(41, 121, 255, 0.5); }
+    .item-1 .card-icon-box { background-color: rgba(41, 121, 255, 0.2); color: #2979ff; border: 1px solid rgba(41, 121, 255, 0.3); }
+    .item-1 .roadmap-card { border-top: 3px solid #2979ff; }
+
+    /* Step 2 */
+    .item-2 .timeline-dot { border-color: #00e676; box-shadow: 0 0 10px rgba(0, 230, 118, 0.5); }
+    .item-2 .card-icon-box { background-color: rgba(0, 230, 118, 0.2); color: #00e676; border: 1px solid rgba(0, 230, 118, 0.3); }
+    .item-2 .roadmap-card { border-bottom: 3px solid #00e676; } /* Bottom border for bottom cards looks nice */
+
+    /* Step 3 */
+    .item-3 .timeline-dot { border-color: #ab47bc; box-shadow: 0 0 10px rgba(171, 71, 188, 0.5); }
+    .item-3 .card-icon-box { background-color: rgba(171, 71, 188, 0.2); color: #ab47bc; border: 1px solid rgba(171, 71, 188, 0.3); }
+    .item-3 .roadmap-card { border-top: 3px solid #ab47bc; }
+
+    /* Step 4 */
+    .item-4 .timeline-dot { border-color: #ffca28; box-shadow: 0 0 10px rgba(255, 202, 40, 0.5); }
+    .item-4 .card-icon-box { background-color: rgba(255, 202, 40, 0.2); color: #ffca28; border: 1px solid rgba(255, 202, 40, 0.3); }
+    .item-4 .roadmap-card { border-bottom: 3px solid #ffca28; }
+
+    /* Step 5 */
+    .item-5 .timeline-dot { border-color: #ff1744; box-shadow: 0 0 10px rgba(255, 23, 68, 0.5); }
+    .item-5 .card-icon-box { background-color: rgba(255, 23, 68, 0.2); color: #ff1744; border: 1px solid rgba(255, 23, 68, 0.3); }
+    .item-5 .roadmap-card { border-top: 3px solid #ff1744; }
+
+    /* Phase Labels */
+    .phase-label {
+        position: absolute;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 0.7rem;
+        color: rgba(255,255,255,0.4);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .timeline-item:nth-child(odd) .phase-label { bottom: 25px; }
+    .timeline-item:nth-child(even) .phase-label { top: 25px; }
+
+    /* Footer */
+    .footer-bar {
+        height: 40px;
+        background-color: rgba(0,0,0,0.2);
+        border-top: 1px solid rgba(255,255,255,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 60px;
+        color: rgba(255,255,255,0.6);
+        font-size: 0.8rem;
+    }
+
+    /* Pulse Animation */
+    @keyframes pulse-ring {
+        0% { transform: scale(0.8); opacity: 0.5; }
+        100% { transform: scale(2); opacity: 0; }
+    }
+    .pulse-effect {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid white;
+        animation: pulse-ring 2s infinite;
+        z-index: 1;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<!-- SVG Background Pattern -->
+<svg class="bg-pattern" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="dots" patternunits="userSpaceOnUse" width="40">
+<circle cx="2" cy="2" fill="rgba(255,255,255,0.1)" r="1"></circle>
+</pattern>
+</defs>
+<rect fill="url(#dots)" height="100%" width="100%"></rect>
+</svg>
+<!-- Header -->
+<div class="header-bar">
+<div>
+<h1 class="text-4xl font-bold text-white tracking-wide m-0">Future Scope</h1>
+<div class="header-accent"></div>
+</div>
+<div class="ml-auto flex items-center gap-3">
+<div class="px-3 py-1 bg-gray-800 rounded text-sm text-gray-300 border border-gray-600 font-mono">
+<i class="fas fa-rocket mr-2 text-orange-400"></i>Development Roadmap
+            </div>
+</div>
+</div>
+<!-- Timeline Content -->
+<div class="timeline-wrapper">
+<div class="timeline-line">
+<!-- Animated progress leading up to start -->
+<div class="timeline-progress" style="width: 10%"></div>
+</div>
+<div class="timeline-items">
+<!-- Item 1: Sensors -->
+<div class="timeline-item item-1">
+<div class="roadmap-card">
+<div class="card-icon-box">
+<i class="fas fa-microchip"></i>
+</div>
+<h3 class="card-title">Expanded Sensing</h3>
+<p class="card-desc">Integration of additional sensors like Carbon Monoxide (CO) and LPG leakage detection.</p>
+</div>
+<div class="connector"></div>
+<div class="timeline-dot"></div>
+<div class="phase-label">Phase 1</div>
+</div>
+<!-- Item 2: Mobile App -->
+<div class="timeline-item item-2">
+<div class="timeline-dot"></div>
+<div class="connector"></div>
+<div class="phase-label">Phase 2</div>
+<div class="roadmap-card">
+<div class="card-icon-box">
+<i class="fas fa-mobile-alt"></i>
+</div>
+<h3 class="card-title">Mobile Alerts</h3>
+<p class="card-desc">Dedicated mobile app with push notifications and SMS integration for offline alerts.</p>
+</div>
+</div>
+<!-- Item 3: Cloud ML -->
+<div class="timeline-item item-3">
+<div class="roadmap-card">
+<div class="card-icon-box">
+<i class="fas fa-cloud-brain"></i>
+</div>
+<h3 class="card-title">Cloud ML Ops</h3>
+<p class="card-desc">Deploying heavier ML models on the cloud for advanced predictive analytics and historical data mining.</p>
+</div>
+<div class="connector"></div>
+<div class="timeline-dot"></div>
+<div class="phase-label">Phase 3</div>
+</div>
+<!-- Item 4: MQTT -->
+<div class="timeline-item item-4">
+<div class="timeline-dot"></div>
+<div class="connector"></div>
+<div class="phase-label">Phase 4</div>
+<div class="roadmap-card">
+<div class="card-icon-box">
+<i class="fas fa-network-wired"></i>
+</div>
+<h3 class="card-title">MQTT Protocol</h3>
+<p class="card-desc">Transitioning to MQTT protocol for lighter, faster, and more reliable low-bandwidth communication.</p>
+</div>
+</div>
+<!-- Item 5: 24x7 Monitoring -->
+<div class="timeline-item item-5">
+<div class="roadmap-card">
+<div class="card-icon-box">
+<i class="fas fa-shield-alt"></i>
+</div>
+<h3 class="card-title">24×7 Monitoring</h3>
+<p class="card-desc">Establishing a centralized monitoring dashboard for continuous surveillance of large-scale deployments.</p>
+</div>
+<div class="connector"></div>
+<div class="timeline-dot">
+<div class="pulse-effect"></div>
+</div>
+<div class="phase-label">Phase 5</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="footer-bar">
+<div class="flex items-center gap-2">
+<i class="fas fa-code-branch text-orange-500"></i>
+<span class="font-mono text-xs">MCA T25 Project</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-gray-400">Snehashish Das</span>
+<span class="text-gray-500">|</span>
+<span class="text-white font-bold">Page 18</span>
+</div>
+</div>
+</div>
+</body>
+</html>

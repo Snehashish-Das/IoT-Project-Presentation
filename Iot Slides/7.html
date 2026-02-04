@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Architecture</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a237e;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #1a237e;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Header Styling */
+        .header-bar {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+            z-index: 10;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            background-color: rgba(26, 35, 126, 0.9);
+        }
+        .header-accent {
+            position: absolute;
+            bottom: -1px;
+            left: 60px;
+            width: 100px;
+            height: 4px;
+            background-color: #ff6f00;
+        }
+
+        /* Architecture Diagram Container */
+        .diagram-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Layer Card Styling */
+        .layer-card {
+            width: 800px;
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            border-left: 6px solid #ccc;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .layer-card:hover {
+            transform: scale(1.02);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .layer-title-box {
+            width: 220px;
+            flex-shrink: 0;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            padding-right: 20px;
+            margin-right: 20px;
+            text-align: right;
+        }
+
+        .layer-content-box {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        /* Specific Layer Colors */
+        .layer-app {
+            border-left-color: #d32f2f; /* Red */
+        }
+        .layer-network {
+            border-left-color: #0288d1; /* Blue */
+        }
+        .layer-perception {
+            border-left-color: #43a047; /* Green/Teal */
+        }
+
+        /* Components inside layers */
+        .component-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 10px;
+            background-color: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            min-width: 100px;
+        }
+        
+        .component-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        /* Connectors (Arrows) */
+        .connector-arrow {
+            height: 40px;
+            width: 2px;
+            background-color: rgba(255,255,255,0.3);
+            position: relative;
+            margin: 5px 0;
+        }
+        .connector-arrow::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -5px;
+            width: 0; 
+            height: 0; 
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 10px solid rgba(255,255,255,0.3);
+        }
+        .connector-arrow.down::after {
+            top: auto;
+            bottom: 0;
+            border-bottom: none;
+            border-top: 10px solid rgba(255,255,255,0.3);
+        }
+
+        /* Floating particles for bg */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        /* Footer */
+        .footer-bar {
+            height: 40px;
+            background-color: rgba(0,0,0,0.2);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+        }
+
+        /* Data Flow Animation labels */
+        .flow-label {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 50%;
+            margin-top: -10px; /* Center vertical on connector */
+            background-color: #1a237e;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            color: #aaa;
+            border: 1px solid rgba(255,255,255,0.2);
+            white-space: nowrap;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Particles -->
+<div class="particle" style="width: 300px; height: 300px; top: -50px; left: -50px;"></div>
+<div class="particle" style="width: 200px; height: 200px; bottom: 50px; right: 100px;"></div>
+<div class="particle" style="width: 100px; height: 100px; top: 100px; right: 20%; opacity: 0.1"></div>
+<!-- Header -->
+<div class="header-bar">
+<div>
+<h1 class="text-4xl font-bold text-white tracking-wide m-0">System Architecture</h1>
+<div class="header-accent"></div>
+</div>
+<div class="ml-auto flex items-center gap-3">
+<div class="px-3 py-1 bg-white bg-opacity-10 rounded text-sm text-gray-300 border border-gray-600">
+<i class="fas fa-layer-group mr-2 text-orange-400"></i>Three-Tier Model
+            </div>
+</div>
+</div>
+<!-- Main Diagram -->
+<div class="diagram-container">
+<!-- Layer 3: Application & Intelligence -->
+<div class="layer-card layer-app">
+<div class="layer-title-box">
+<h3 class="text-xl font-bold text-white mb-1">Application &amp;<br/>Intelligence</h3>
+<p class="text-xs text-red-300 font-mono uppercase tracking-widest">Decision Layer</p>
+</div>
+<div class="layer-content-box">
+<div class="component-box border border-red-900">
+<div class="component-icon text-red-400"><i class="fas fa-brain"></i></div>
+<span class="text-xs font-semibold">ML Prediction</span>
+<span class="text-[10px] text-gray-400">Python/Scikit-learn</span>
+</div>
+<div class="component-box border border-red-900">
+<div class="component-icon text-red-400"><i class="fas fa-envelope-open-text"></i></div>
+<span class="text-xs font-semibold">Alert System</span>
+<span class="text-[10px] text-gray-400">Email SMTP</span>
+</div>
+<div class="component-box border border-red-900">
+<div class="component-icon text-red-400"><i class="fas fa-chart-line"></i></div>
+<span class="text-xs font-semibold">Analytics</span>
+<span class="text-[10px] text-gray-400">Visualization</span>
+</div>
+</div>
+</div>
+<!-- Connector -->
+<div style="position: relative; width: 800px; display: flex; justify-content: center;">
+<div class="connector-arrow"></div>
+<div class="flow-label">JSON Data / Predictions</div>
+</div>
+<!-- Layer 2: Network & Cloud -->
+<div class="layer-card layer-network">
+<div class="layer-title-box">
+<h3 class="text-xl font-bold text-white mb-1">Network &amp;<br/>Cloud</h3>
+<p class="text-xs text-blue-300 font-mono uppercase tracking-widest">Transport Layer</p>
+</div>
+<div class="layer-content-box">
+<div class="component-box border border-blue-900">
+<div class="component-icon text-blue-400"><i class="fas fa-wifi"></i></div>
+<span class="text-xs font-semibold">Wi-Fi Comm</span>
+<span class="text-[10px] text-gray-400">HTTP Protocol</span>
+</div>
+<div class="component-box border border-blue-900 bg-blue-900 bg-opacity-20 flex-grow max-w-xs">
+<div class="component-icon text-blue-400"><i class="fas fa-cloud"></i></div>
+<span class="text-sm font-bold">ThingSpeak Cloud</span>
+<span class="text-[10px] text-gray-300">Data Storage &amp; API</span>
+</div>
+</div>
+</div>
+<!-- Connector -->
+<div style="position: relative; width: 800px; display: flex; justify-content: center;">
+<div class="connector-arrow"></div>
+<div class="flow-label">Sensor Readings (HTTP POST)</div>
+</div>
+<!-- Layer 1: Perception -->
+<div class="layer-card layer-perception">
+<div class="layer-title-box">
+<h3 class="text-xl font-bold text-white mb-1">Perception<br/>Layer</h3>
+<p class="text-xs text-green-300 font-mono uppercase tracking-widest">Physical Layer</p>
+</div>
+<div class="layer-content-box">
+<div class="component-box border border-green-900">
+<div class="component-icon text-green-400"><i class="fas fa-microchip"></i></div>
+<span class="text-xs font-semibold">ESP32 MCU</span>
+<span class="text-[10px] text-gray-400">Controller</span>
+</div>
+<div class="flex gap-2">
+<div class="component-box border border-green-900 p-2 min-w-[60px]">
+<i class="fas fa-thermometer-half text-green-400 mb-1"></i>
+<span class="text-[10px]">DHT11</span>
+</div>
+<div class="component-box border border-green-900 p-2 min-w-[60px]">
+<i class="fas fa-smog text-green-400 mb-1"></i>
+<span class="text-[10px]">MQ2/135</span>
+</div>
+<div class="component-box border border-green-900 p-2 min-w-[60px]">
+<i class="fas fa-fire text-orange-500 mb-1"></i>
+<span class="text-[10px]">Flame</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="footer-bar">
+<div class="flex items-center gap-2">
+<span class="text-gray-500">|</span>
+<span class="text-white font-bold">Page 07</span>
+</div>
+</div>
+</div>
+</body>
+</html>

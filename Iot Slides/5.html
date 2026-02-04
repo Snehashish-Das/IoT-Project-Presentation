@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Problem Statement</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f5f7fa;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #f5f7fa;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Header Styling */
+        .header-bar {
+            background-color: #1a237e;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+            z-index: 10;
+        }
+        .header-accent {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #ff6f00;
+        }
+        /* Content Layout */
+        .main-content {
+            flex: 1;
+            display: flex;
+            padding: 40px 60px;
+            gap: 40px;
+        }
+        .content-left {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px; /* Slightly reduced gap to fit 5 items comfortably */
+        }
+        .content-right {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        /* List Item Styling */
+        .list-item-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border-left: 5px solid #d32f2f; /* Red default for problems */
+            transition: transform 0.2s;
+        }
+        .list-item-card:nth-child(even) {
+            border-left-color: #ff6f00; /* Orange for variety */
+        }
+        /* Last item is the solution requirement, make it blue/green */
+        .list-item-card:last-child {
+            border-left-color: #1a237e;
+        }
+
+        .list-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #eceff1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            color: #c62828; /* Red text for icons by default */
+        }
+        .list-item-card:last-child .list-icon {
+             color: #1a237e;
+        }
+
+        /* Footer */
+        .footer-bar {
+            height: 40px;
+            background-color: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            color: #757575;
+            font-size: 0.8rem;
+        }
+        /* Visual Elements */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- SVG Pattern Background -->
+<svg class="bg-pattern" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<circle cx="2" cy="2" fill="#1a237e" r="2"></circle>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+<!-- Header -->
+<div class="header-bar">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-red-700 shadow-md">
+<i class="fas fa-exclamation-circle text-2xl"></i>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-wide">Problem Statement</h1>
+</div>
+<div class="header-accent"></div>
+</div>
+<!-- Main Content -->
+<div class="main-content relative z-10">
+<!-- Left Column: Bullet Points -->
+<div class="content-left">
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-bell-slash"></i>
+</div>
+<p class="text-lg text-gray-800 m-0 font-medium">High false alarm rate in traditional fire detection systems leads to ignored warnings.</p>
+</div>
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-microchip"></i>
+</div>
+<p class="text-lg text-gray-800 m-0 font-medium">Lack of intelligence in simple threshold-based alarms; cannot adapt to context.</p>
+</div>
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-chart-line"></i>
+</div>
+<p class="text-lg text-gray-800 m-0 font-medium">No predictive analysis capabilities to foresee potential hazards before they escalate.</p>
+</div>
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-user-clock"></i>
+</div>
+<p class="text-lg text-gray-800 m-0 font-medium">Significant delay in remote notification prevents timely intervention.</p>
+</div>
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-check-circle"></i>
+</div>
+<p class="text-lg text-gray-800 m-0 font-medium">Requirement of a smart, cloud-connected fire detection system to bridge these gaps.</p>
+</div>
+</div>
+<!-- Right Column: Visual -->
+<div class="content-right">
+<div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-sm flex flex-col items-center border border-gray-100 relative overflow-hidden">
+<!-- Decorative Circle -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-red-50 rounded-bl-full -mr-4 -mt-4 z-0"></div>
+<div class="z-10 text-center">
+<div class="mb-6 relative inline-block">
+<i class="fas fa-shield-alt text-red-900 text-8xl opacity-10 absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-4 scale-150"></i>
+<div class="relative w-24 h-24 bg-red-500 rounded-full flex items-center justify-center shadow-lg mx-auto">
+<i class="fas fa-times text-white text-5xl"></i>
+</div>
+<div class="absolute bottom-0 right-0 w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center border-4 border-white">
+<i class="fas fa-exclamation text-white text-xs"></i>
+</div>
+</div>
+<h3 class="text-2xl font-bold text-red-900 mb-2">Current Limitations</h3>
+<p class="text-gray-500 text-sm mb-4">Why upgrade is needed</p>
+<div class="flex flex-wrap justify-center gap-2 mt-2">
+<span class="px-3 py-1 bg-red-100 text-red-800 text-xs font-bold rounded-full">False Positives</span>
+<span class="px-3 py-1 bg-orange-100 text-orange-800 text-xs font-bold rounded-full">Latency</span>
+<span class="px-3 py-1 bg-gray-200 text-gray-700 text-xs font-bold rounded-full">Static Logic</span>
+</div>
+</div>
+</div>
+<!-- Connection lines graphic (CSS) -->
+<div class="absolute -z-10 top-1/2 left-0 w-12 h-0.5 bg-gray-300"></div>
+</div>
+</div>
+<!-- Footer -->
+<div class="footer-bar">
+<div class="flex items-center gap-2">
+<span class="text-gray-300">|</span>
+<span class="text-blue-900 font-bold">Page 05</span>
+</div>
+</div>
+</div>
+</body>
+</html>

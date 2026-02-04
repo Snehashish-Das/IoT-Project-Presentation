@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advantages of the System</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f5f7fa;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #f5f7fa;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Header Styling */
+        .header-bar {
+            background-color: #1a237e;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+            z-index: 10;
+        }
+        .header-accent {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #ff6f00;
+        }
+        /* Content Layout */
+        .main-content {
+            flex: 1;
+            display: flex;
+            padding: 40px 60px;
+            gap: 40px;
+            align-items: center; /* Vertically center content */
+        }
+        .content-left {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+        }
+        .content-right {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        /* List Item Styling */
+        .list-item-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border-left: 5px solid #1a237e;
+            transition: transform 0.2s;
+        }
+        .list-item-card:nth-child(odd) {
+            border-left-color: #ff6f00;
+        }
+        .list-item-card:nth-child(even) {
+            border-left-color: #d32f2f;
+        }
+        .list-icon {
+            width: 48px;
+            height: 48px;
+            background-color: #eceff1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            color: #1a237e;
+            font-size: 1.25rem;
+        }
+        /* Footer */
+        .footer-bar {
+            height: 40px;
+            background-color: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            color: #757575;
+            font-size: 0.8rem;
+        }
+        /* SVG Pattern as replacement for gradient */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- SVG Pattern Background -->
+<svg class="bg-pattern" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<circle cx="2" cy="2" fill="#1a237e" r="2"></circle>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+<!-- Header -->
+<div class="header-bar">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-blue-900 shadow-md">
+<i class="fas fa-thumbs-up text-2xl"></i>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-wide">Advantages of the System</h1>
+</div>
+<div class="header-accent"></div>
+</div>
+<!-- Main Content -->
+<div class="main-content relative z-10">
+<!-- Left Column: Bullet Points -->
+<div class="content-left">
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-bell-slash"></i>
+</div>
+<div class="flex-1">
+<h3 class="text-xl font-bold text-blue-900 mb-1">Reduced False Alarms</h3>
+<p class="text-base text-gray-600 m-0">Minimizes errors caused by single-sensor readings through intelligent logic.</p>
+</div>
+</div>
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-layer-group"></i>
+</div>
+<div class="flex-1">
+<h3 class="text-xl font-bold text-blue-900 mb-1">Multi-sensor Decision Making</h3>
+<p class="text-base text-gray-600 m-0">Aggregates data from temperature, smoke, and gas sensors for accuracy.</p>
+</div>
+</div>
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-cloud-upload-alt"></i>
+</div>
+<div class="flex-1">
+<h3 class="text-xl font-bold text-blue-900 mb-1">Real-time Cloud Monitoring</h3>
+<p class="text-base text-gray-600 m-0">Continuous data streaming to ThingSpeak for remote access anywhere.</p>
+</div>
+</div>
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-brain"></i>
+</div>
+<div class="flex-1">
+<h3 class="text-xl font-bold text-blue-900 mb-1">Intelligent ML-based Prediction</h3>
+<p class="text-base text-gray-600 m-0">Uses Random Forest algorithm to predict potential fire hazards proactively.</p>
+</div>
+</div>
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-chart-line"></i>
+</div>
+<div class="flex-1">
+<h3 class="text-xl font-bold text-blue-900 mb-1">Scalable and Cost-effective</h3>
+<p class="text-base text-gray-600 m-0">Easily expandable system architecture using affordable IoT components.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual -->
+<div class="content-right">
+<div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-sm flex flex-col items-center border border-gray-100 relative overflow-hidden">
+<!-- Decorative Elements -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-green-100 rounded-bl-full -mr-4 -mt-4 z-0"></div>
+<div class="absolute bottom-0 left-0 w-24 h-24 bg-blue-100 rounded-tr-full -ml-4 -mb-4 z-0"></div>
+<div class="z-10 text-center relative w-full">
+<div class="mb-6 relative inline-block">
+<div class="absolute inset-0 bg-blue-900 rounded-full opacity-10 transform scale-125"></div>
+<div class="relative w-28 h-28 bg-white border-4 border-green-500 rounded-full flex items-center justify-center shadow-lg mx-auto">
+<i class="fas fa-check-double text-green-500 text-5xl"></i>
+</div>
+<div class="absolute bottom-0 right-0 w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center border-4 border-white shadow-md">
+<i class="fas fa-star text-white text-xs"></i>
+</div>
+</div>
+<h3 class="text-2xl font-bold text-blue-900 mb-2">High Reliability</h3>
+<p class="text-gray-500 text-sm mb-6">Optimized Performance</p>
+<!-- Key Metrics/Tags -->
+<div class="flex flex-col gap-3 w-full">
+<div class="flex items-center justify-between bg-gray-50 px-3 py-2 rounded-lg">
+<span class="text-sm font-semibold text-gray-600">Accuracy</span>
+<div class="flex items-center text-green-600">
+<i class="fas fa-arrow-up mr-1 text-xs"></i>
+<span class="font-bold">98%</span>
+</div>
+</div>
+<div class="flex items-center justify-between bg-gray-50 px-3 py-2 rounded-lg">
+<span class="text-sm font-semibold text-gray-600">Latency</span>
+<div class="flex items-center text-blue-600">
+<i class="fas fa-arrow-down mr-1 text-xs"></i>
+<span class="font-bold">&lt;1s</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="footer-bar">
+<div class="flex items-center gap-2">
+<i class="fas fa-code-branch text-orange-500"></i>
+<span class="text-gray-300">|</span>
+<span class="text-blue-900 font-bold">Page 14</span>
+</div>
+</div>
+</div>
+</body>
+</html>

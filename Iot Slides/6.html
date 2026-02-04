@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Proposed System Overview</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f5f7fa;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #f5f7fa;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Header Styling */
+        .header-bar {
+            background-color: #1a237e;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+            z-index: 10;
+        }
+        .header-accent {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #ff6f00;
+        }
+        /* Content Layout */
+        .main-content {
+            flex: 1;
+            display: flex;
+            padding: 40px 60px;
+            gap: 50px;
+            align-items: center;
+        }
+        .content-left {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 18px;
+        }
+        .content-right {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        /* List Item Styling */
+        .list-item-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border-left: 5px solid #1a237e;
+            transition: transform 0.2s;
+        }
+        .list-item-card:nth-child(odd) {
+            border-left-color: #ff6f00;
+        }
+        .list-item-card:nth-child(even) {
+            border-left-color: #d32f2f;
+        }
+        .list-icon {
+            width: 42px;
+            height: 42px;
+            background-color: #eceff1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            color: #1a237e;
+            font-size: 1.1rem;
+        }
+        /* Footer */
+        .footer-bar {
+            height: 40px;
+            background-color: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            color: #757575;
+            font-size: 0.8rem;
+        }
+        /* Visual Elements */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.1;
+        }
+        
+        /* System Topology Visual */
+        .system-card {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            border: 1px solid #e5e7eb;
+        }
+        .flow-arrow {
+            display: flex;
+            justify-content: center;
+            color: #cbd5e1;
+            margin: 8px 0;
+            font-size: 1.2rem;
+        }
+        .component-box {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 0;
+            position: relative;
+        }
+        .component-box.primary {
+            background-color: #e8eaf6;
+            border: 1px solid #c5cae9;
+        }
+        .component-box.accent {
+            background-color: #fff3e0;
+            border: 1px solid #ffe0b2;
+        }
+        .component-box.highlight {
+            background-color: #ffebee;
+            border: 1px solid #ffcdd2;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- SVG Pattern Background -->
+<svg class="bg-pattern" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<circle cx="2" cy="2" fill="#1a237e" r="2"></circle>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+<!-- Header -->
+<div class="header-bar">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-blue-900 shadow-md">
+<i class="fas fa-project-diagram text-2xl"></i>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-wide">Proposed System Overview</h1>
+</div>
+<div class="header-accent"></div>
+</div>
+<!-- Main Content -->
+<div class="main-content relative z-10">
+<!-- Left Column: Content Points -->
+<div class="content-left">
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-network-wired"></i>
+</div>
+<div class="flex flex-col">
+<p class="text-gray-800 m-0 font-bold text-lg">Multi-sensor IoT System</p>
+<p class="text-gray-500 m-0 text-sm">Comprehensive fire detection logic</p>
+</div>
+</div>
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-microchip"></i>
+</div>
+<div class="flex flex-col">
+<p class="text-gray-800 m-0 font-bold text-lg">ESP32 Controller</p>
+<p class="text-gray-500 m-0 text-sm">High-performance Wi-Fi enabled microcontroller</p>
+</div>
+</div>
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-cloud-upload-alt"></i>
+</div>
+<div class="flex flex-col">
+<p class="text-gray-800 m-0 font-bold text-lg">Cloud Integration</p>
+<p class="text-gray-500 m-0 text-sm">Sensor data stored continuously on ThingSpeak</p>
+</div>
+</div>
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-brain"></i>
+</div>
+<div class="flex flex-col">
+<p class="text-gray-800 m-0 font-bold text-lg">Machine Learning Analysis</p>
+<p class="text-gray-500 m-0 text-sm">Predictive model analyzes patterns for accuracy</p>
+</div>
+</div>
+<div class="list-item-card">
+<div class="list-icon">
+<i class="fas fa-bell"></i>
+</div>
+<div class="flex flex-col">
+<p class="text-gray-800 m-0 font-bold text-lg">Dual Alert Mechanism</p>
+<p class="text-gray-500 m-0 text-sm">Generates local (buzzer) and remote (email) alerts</p>
+</div>
+</div>
+</div>
+<!-- Right Column: System Visual -->
+<div class="content-right">
+<div class="system-card">
+<div class="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-bl-full -mr-4 -mt-4 z-0"></div>
+<h3 class="text-xl font-bold text-blue-900 mb-6 text-center relative z-10">Workflow Logic</h3>
+<!-- Step 1: Input -->
+<div class="component-box accent z-10">
+<div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 mr-4">
+<i class="fas fa-rss"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-sm">Sensors</p>
+<p class="text-xs text-gray-500">Flame, Smoke, Temp, Gas</p>
+</div>
+</div>
+<!-- Arrow -->
+<div class="flow-arrow z-10">
+<i class="fas fa-arrow-down"></i>
+</div>
+<!-- Step 2: Processing -->
+<div class="component-box primary z-10">
+<div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-900 mr-4">
+<i class="fas fa-microchip"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-sm">ESP32 Unit</p>
+<p class="text-xs text-gray-500">Data Collection &amp; Wi-Fi</p>
+</div>
+</div>
+<!-- Arrow -->
+<div class="flow-arrow z-10">
+<i class="fas fa-arrow-down"></i>
+</div>
+<!-- Step 3: Cloud & ML -->
+<div class="flex gap-2 z-10">
+<div class="component-box highlight flex-1">
+<div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 mr-2">
+<i class="fas fa-cloud"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-xs">Cloud</p>
+</div>
+</div>
+<div class="component-box highlight flex-1">
+<div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 mr-2">
+<i class="fas fa-brain"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-xs">ML Model</p>
+</div>
+</div>
+</div>
+<!-- Arrow -->
+<div class="flow-arrow z-10">
+<i class="fas fa-arrow-down"></i>
+</div>
+<!-- Step 4: Output -->
+<div class="component-box z-10 border border-gray-200 bg-gray-50">
+<div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-700 mr-4">
+<i class="fas fa-envelope-open-text"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-sm">Immediate Alerts</p>
+<p class="text-xs text-gray-500">Buzzer &amp; Email Notification</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="footer-bar">
+<div class="flex items-center gap-2">
+<i class="fas fa-code-branch text-orange-500"></i>
+<span class="text-gray-300">|</span>
+<span class="text-blue-900 font-bold">Page 06</span>
+</div>
+</div>
+</div>
+</body>
+</html>

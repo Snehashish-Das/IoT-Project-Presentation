@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Machine Learning Model</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #1a237e;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        background-color: #1a237e;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Background Pattern - SVG Grid */
+    .bg-grid {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0.05;
+        z-index: 0;
+    }
+
+    /* Header Styling */
+    .header-bar {
+        height: 90px;
+        display: flex;
+        align-items: center;
+        padding: 0 60px;
+        position: relative;
+        z-index: 10;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        background-color: rgba(26, 35, 126, 0.95);
+    }
+    .header-accent {
+        position: absolute;
+        bottom: -1px;
+        left: 60px;
+        width: 100px;
+        height: 4px;
+        background-color: #ff6f00;
+    }
+
+    /* Main Content Wrapper */
+    .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 60px;
+        z-index: 10;
+        position: relative;
+    }
+
+    /* Model Hero Card */
+    .model-hero {
+        background-color: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 40px;
+        width: 100%;
+        max-width: 1000px;
+        display: flex;
+        align-items: center;
+        gap: 60px;
+        margin-bottom: 40px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .model-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 6px;
+        height: 100%;
+        background-color: #ff6f00;
+    }
+
+    /* Left Side: Visual */
+    .hero-visual {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .pulse-circle {
+        position: absolute;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 111, 0, 0.3);
+        width: 100%;
+        height: 100%;
+        animation: pulse 3s infinite;
+    }
+    .pulse-circle:nth-child(2) {
+        width: 70%;
+        height: 70%;
+        animation-delay: 0.5s;
+        border-color: rgba(255, 111, 0, 0.5);
+    }
+    .main-icon {
+        font-size: 80px;
+        color: #ff6f00;
+        z-index: 2;
+        filter: drop-shadow(0 0 15px rgba(255, 111, 0, 0.4));
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(0.8); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: scale(1.2); opacity: 0; }
+    }
+
+    /* Right Side: Info */
+    .hero-info {
+        flex: 1;
+    }
+    .algo-tag {
+        font-family: 'Roboto Mono', monospace;
+        color: #ff6f00;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+        display: block;
+        text-transform: uppercase;
+    }
+    .hero-title {
+        font-size: 3rem;
+        font-weight: 700;
+        color: white;
+        margin: 0 0 15px 0;
+        line-height: 1.1;
+    }
+    .hero-desc {
+        font-size: 1.1rem;
+        color: #b0bec5;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    /* Benefits Grid */
+    .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        width: 100%;
+        max-width: 1000px;
+    }
+
+    .benefit-card {
+        background-color: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: transform 0.3s ease;
+    }
+    .benefit-card:hover {
+        transform: translateY(-5px);
+        background-color: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .benefit-icon-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+    
+    /* Specific Colors */
+    .color-green { background: rgba(76, 175, 80, 0.1); color: #4caf50; border: 1px solid rgba(76, 175, 80, 0.2); }
+    .color-blue { background: rgba(33, 150, 243, 0.1); color: #2196f3; border: 1px solid rgba(33, 150, 243, 0.2); }
+    .color-purple { background: rgba(156, 39, 176, 0.1); color: #ce93d8; border: 1px solid rgba(156, 39, 176, 0.2); }
+
+    .benefit-text h4 {
+        margin: 0;
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+    .benefit-text p {
+        margin: 4px 0 0 0;
+        color: #90a4ae;
+        font-size: 0.8rem;
+    }
+
+    /* Process Flow Strip at bottom */
+    .process-strip {
+        margin-top: 40px;
+        width: 100%;
+        max-width: 900px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+    }
+    .process-line {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: rgba(255, 255, 255, 0.1);
+        z-index: 0;
+    }
+    .process-step {
+        background-color: #1a237e;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 0.8rem;
+        color: #cfd8dc;
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .process-step i { color: #ff6f00; }
+
+    /* Footer */
+    .footer-bar {
+        height: 40px;
+        background-color: rgba(0,0,0,0.2);
+        border-top: 1px solid rgba(255,255,255,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 60px;
+        color: rgba(255,255,255,0.6);
+        font-size: 0.8rem;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<!-- SVG Background Grid -->
+<svg class="bg-grid" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="largeGrid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"></path>
+</pattern>
+</defs>
+<rect fill="url(#largeGrid)" height="100%" width="100%"></rect>
+</svg>
+<!-- Header -->
+<div class="header-bar">
+<div>
+<h1 class="text-4xl font-bold text-white tracking-wide m-0">Machine Learning Model</h1>
+<div class="header-accent"></div>
+</div>
+<div class="ml-auto flex items-center gap-3">
+<div class="px-3 py-1 bg-white bg-opacity-10 rounded text-sm text-gray-300 border border-gray-600 font-mono">
+<i class="fas fa-code-branch mr-2 text-orange-400"></i>Algorithm Selection
+            </div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<!-- Hero Card -->
+<div class="model-hero">
+<div class="hero-visual">
+<div class="pulse-circle"></div>
+<div class="pulse-circle"></div>
+<i class="fas fa-sitemap main-icon"></i>
+</div>
+<div class="hero-info">
+<span class="algo-tag">Primary Algorithm</span>
+<h2 class="hero-title">Random Forest Classifier</h2>
+<p class="hero-desc">
+                    An ensemble learning method for classification that constructs a multitude of decision trees at training time to output the class that is the mode of the classes.
+                </p>
+</div>
+</div>
+<!-- Benefits Grid -->
+<div class="benefits-grid">
+<!-- Benefit 1 -->
+<div class="benefit-card">
+<div class="benefit-icon-box color-green">
+<i class="fas fa-bullseye"></i>
+</div>
+<div class="benefit-text">
+<h4>High Accuracy</h4>
+<p>Superior performance on large datasets compared to single trees.</p>
+</div>
+</div>
+<!-- Benefit 2 -->
+<div class="benefit-card">
+<div class="benefit-icon-box color-blue">
+<i class="fas fa-wave-square"></i>
+</div>
+<div class="benefit-text">
+<h4>Non-Linear Data</h4>
+<p>Effectively handles complex non-linear relationships in sensor data.</p>
+</div>
+</div>
+<!-- Benefit 3 -->
+<div class="benefit-card">
+<div class="benefit-icon-box color-purple">
+<i class="fas fa-shield-alt"></i>
+</div>
+<div class="benefit-text">
+<h4>Robustness</h4>
+<p>Resistant to overfitting by averaging multiple decision trees.</p>
+</div>
+</div>
+</div>
+<!-- Process Strip -->
+<div class="process-strip">
+<div class="process-line"></div>
+<div class="process-step">
+<i class="fas fa-database"></i> Sensor Dataset
+            </div>
+<div class="process-step">
+<i class="fas fa-cog fa-spin"></i> Model Training
+            </div>
+<div class="process-step" style="border-color: #4caf50; color: #a5d6a7;">
+<i class="fas fa-file-export" style="color: #4caf50;"></i> model.pkl Saved
+            </div>
+</div>
+</div>
+<!-- Footer -->
+<div class="footer-bar">
+<div class="flex items-center gap-2">
+<span class="text-gray-500">|</span>
+<span class="text-white font-bold">Page 11</span>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Output &amp; Result Analysis</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a237e;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #1a237e;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Background Pattern */
+        .bg-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Header Styling */
+        .header-bar {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+            z-index: 10;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            background-color: rgba(26, 35, 126, 0.95);
+        }
+        .header-accent {
+            position: absolute;
+            bottom: -1px;
+            left: 60px;
+            width: 100px;
+            height: 4px;
+            background-color: #ff6f00;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(12, 1fr);
+            gap: 20px;
+            padding: 25px 60px;
+            z-index: 10;
+        }
+
+        /* Generic Card Style */
+        .dash-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .dash-card-header {
+            font-size: 0.9rem;
+            color: #b0bec5;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 8px;
+        }
+
+        /* Chart Card (Top Left) */
+        .card-chart {
+            grid-column: span 8;
+            grid-row: span 7;
+        }
+        .chart-container {
+            flex: 1;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Prediction Card (Top Right) */
+        .card-prediction {
+            grid-column: span 4;
+            grid-row: span 5;
+            background-color: rgba(211, 47, 47, 0.1); /* Red tint */
+            border-color: rgba(211, 47, 47, 0.3);
+        }
+        .prediction-status {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .status-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: rgba(255, 23, 68, 0.2);
+            border: 2px solid #ff1744;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #ff1744;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(255, 23, 68, 0.4);
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 23, 68, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 23, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 23, 68, 0); }
+        }
+
+        /* Serial Monitor (Bottom Left) */
+        .card-serial {
+            grid-column: span 5;
+            grid-row: span 5;
+            background-color: #000;
+            border: 1px solid #333;
+        }
+        .terminal-window {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.8rem;
+            color: #00e676;
+            overflow-y: hidden;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .terminal-line {
+            margin: 2px 0;
+            opacity: 0.9;
+        }
+        .terminal-line:last-child {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Action Log (Bottom Right) */
+        .card-actions {
+            grid-column: span 7;
+            grid-row: span 5; /* Adjusted to fill grid */
+        }
+        
+        /* Adjust layouts to fill 12 rows perfectly */
+        /* Row 1-7: Chart (7 rows)
+           Row 1-5: Prediction (5 rows) -> Needs to start at row 1
+           
+           Let's fix the grid layout:
+           Top Row: Chart (8 cols, 7 rows) | Prediction (4 cols, 7 rows)
+           Bottom Row: Serial (5 cols, 5 rows) | Actions (7 cols, 5 rows)
+        */
+        .card-chart { grid-column: span 8; grid-row: span 7; }
+        .card-prediction { grid-column: span 4; grid-row: span 7; }
+        .card-serial { grid-column: span 5; grid-row: span 5; }
+        .card-actions { grid-column: span 7; grid-row: span 5; }
+
+        .action-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+            justify-content: space-around;
+        }
+        .action-item {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255,255,255,0.05);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #555;
+        }
+        .action-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            background-color: rgba(255,255,255,0.1);
+        }
+        .status-badge {
+            margin-left: auto;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        .footer-bar {
+            height: 40px;
+            background-color: rgba(0,0,0,0.2);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- SVG Background Grid -->
+<svg class="bg-grid" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="largeGrid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"></path>
+</pattern>
+</defs>
+<rect fill="url(#largeGrid)" height="100%" width="100%"></rect>
+</svg>
+<!-- Header -->
+<div class="header-bar">
+<div>
+<h1 class="text-4xl font-bold text-white tracking-wide m-0">Output &amp; Result Analysis</h1>
+<div class="header-accent"></div>
+</div>
+<div class="ml-auto flex items-center gap-3">
+<div class="px-3 py-1 bg-blue-900 bg-opacity-30 rounded text-sm text-blue-200 border border-blue-700 font-mono flex items-center">
+<span class="w-2 h-2 rounded-full bg-green-400 mr-2 animate-pulse"></span>
+                System Live
+            </div>
+</div>
+</div>
+<!-- Dashboard Content -->
+<div class="dashboard-grid">
+<!-- 1. Real-time Chart -->
+<div class="dash-card card-chart">
+<div class="dash-card-header">
+<div class="flex items-center gap-2">
+<i class="fas fa-chart-line text-orange-400"></i>
+<span class="font-semibold">ThingSpeak Cloud Visualization</span>
+</div>
+<span class="text-xs bg-white bg-opacity-10 px-2 py-1 rounded">Last Updated: Just now</span>
+</div>
+<div class="chart-container">
+<canvas id="sensorChart"></canvas>
+</div>
+</div>
+<!-- 2. ML Prediction -->
+<div class="dash-card card-prediction">
+<div class="dash-card-header">
+<div class="flex items-center gap-2">
+<i class="fas fa-brain text-red-400"></i>
+<span class="font-semibold">ML Prediction</span>
+</div>
+</div>
+<div class="prediction-status">
+<div class="status-circle">
+<i class="fas fa-fire"></i>
+</div>
+<h2 class="text-3xl font-bold text-white m-0">FIRE</h2>
+<p class="text-red-300 text-sm mt-1 tracking-wider">DETECTED</p>
+<div class="mt-4 w-full bg-black bg-opacity-20 rounded-full h-2 overflow-hidden">
+<div class="h-full bg-red-500 w-[98%]"></div>
+</div>
+<p class="text-xs text-gray-400 mt-1">Confidence: 98.4%</p>
+</div>
+</div>
+<!-- 3. Serial Monitor -->
+<div class="dash-card card-serial">
+<div class="dash-card-header" style="border-bottom-color: #333;">
+<div class="flex items-center gap-2">
+<i class="fas fa-terminal text-green-500"></i>
+<span class="font-mono text-xs">COM3 - Serial Monitor</span>
+</div>
+<div class="flex gap-1">
+<div class="w-2 h-2 rounded-full bg-red-500"></div>
+<div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+</div>
+</div>
+<div class="terminal-window">
+<div class="terminal-line">&gt; Initializing sensors... OK</div>
+<div class="terminal-line">&gt; Connecting to ThingSpeak... Connected</div>
+<div class="terminal-line">&gt; T: 32°C | S: 45 PPM | Flame: 0</div>
+<div class="terminal-line">&gt; T: 33°C | S: 50 PPM | Flame: 0</div>
+<div class="terminal-line text-yellow-300">&gt; T: 48°C | S: 210 PPM | Flame: 1</div>
+<div class="terminal-line text-red-400">&gt; ALERT: Fire Pattern Recognized!</div>
+<div class="terminal-line text-red-400">&gt; Triggering BUZZER...</div>
+<div class="terminal-line text-blue-300">&gt; Sending Email to Admin...</div>
+<div class="terminal-line">&gt; Email Sent Successfully.</div>
+<div class="terminal-line">_</div>
+</div>
+</div>
+<!-- 4. System Actions -->
+<div class="dash-card card-actions">
+<div class="dash-card-header">
+<div class="flex items-center gap-2">
+<i class="fas fa-tasks text-blue-400"></i>
+<span class="font-semibold">System Actions &amp; Alerts</span>
+</div>
+</div>
+<div class="action-list">
+<!-- Buzzer Action -->
+<div class="action-item" style="border-left-color: #ff1744; background: rgba(255, 23, 68, 0.1);">
+<div class="action-icon text-red-400">
+<i class="fas fa-bullhorn"></i>
+</div>
+<div>
+<p class="m-0 font-semibold text-sm">Local Alarm (Buzzer)</p>
+<p class="m-0 text-xs text-gray-400">Triggered by Flame Sensor</p>
+</div>
+<span class="status-badge bg-red-600 text-white animate-pulse">Active</span>
+</div>
+<!-- Email Action -->
+<div class="action-item" style="border-left-color: #2979ff; background: rgba(41, 121, 255, 0.1);">
+<div class="action-icon text-blue-400">
+<i class="fas fa-envelope"></i>
+</div>
+<div>
+<p class="m-0 font-semibold text-sm">Email Notification</p>
+<p class="m-0 text-xs text-gray-400">Sent to admin@fire-safety.com</p>
+</div>
+<span class="status-badge bg-blue-600 text-white">Sent</span>
+</div>
+<!-- Cloud Action -->
+<div class="action-item" style="border-left-color: #ab47bc;">
+<div class="action-icon text-purple-400">
+<i class="fas fa-cloud-upload-alt"></i>
+</div>
+<div>
+<p class="m-0 font-semibold text-sm">Cloud Sync</p>
+<p class="m-0 text-xs text-gray-400">ThingSpeak Channel: 182930</p>
+</div>
+<span class="status-badge bg-green-600 text-white">Live</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="footer-bar">
+<div class="flex items-center gap-2">
+<i class="fas fa-code-branch text-orange-500"></i>
+<span class="text-gray-500">|</span>
+<span class="text-white font-bold">Page 13</span>
+</div>
+</div>
+</div>
+<script>
+    // Initialize Chart.js
+    const ctx = document.getElementById('sensorChart').getContext('2d');
+    
+    // Gradient for Smoke
+    const gradientSmoke = ctx.createLinearGradient(0, 0, 0, 400);
+    gradientSmoke.addColorStop(0, 'rgba(120, 144, 156, 0.5)');
+    gradientSmoke.addColorStop(1, 'rgba(120, 144, 156, 0.0)');
+
+    // Gradient for Temp
+    const gradientTemp = ctx.createLinearGradient(0, 0, 0, 400);
+    gradientTemp.addColorStop(0, 'rgba(255, 111, 0, 0.5)');
+    gradientTemp.addColorStop(1, 'rgba(255, 111, 0, 0.0)');
+
+    const sensorChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['10:00', '10:05', '10:10', '10:15', '10:20', '10:25', '10:30', '10:35', '10:40', '10:45'],
+            datasets: [{
+                label: 'Smoke Level (PPM)',
+                data: [45, 48, 52, 49, 55, 120, 250, 310, 290, 280],
+                borderColor: '#b0bec5',
+                backgroundColor: gradientSmoke,
+                borderWidth: 2,
+                tension: 0.4,
+                fill: true,
+                pointRadius: 3
+            },
+            {
+                label: 'Temperature (°C)',
+                data: [32, 33, 32.5, 34, 33, 38, 45, 52, 58, 60],
+                borderColor: '#ff6f00',
+                backgroundColor: gradientTemp,
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true,
+                pointRadius: 4,
+                pointBackgroundColor: '#ff6f00'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: { color: '#ccc', font: { family: 'Poppins' } }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: 'rgba(255,255,255,0.05)' },
+                    ticks: { color: '#888' }
+                },
+                x: {
+                    grid: { color: 'rgba(255,255,255,0.05)' },
+                    ticks: { color: '#888' }
+                }
+            },
+            animation: {
+                duration: 2000,
+                easing: 'easeOutQuart'
+            }
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Title Slide</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&amp;family=Roboto+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a237e; /* Fallback */
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #1a237e;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Decorative Background Elements */
+        .tech-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            border: 2px solid white;
+        }
+        .accent-shape {
+            position: absolute;
+            z-index: 0;
+        }
+        .content-wrapper {
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 80px;
+        }
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container text-white">
+<!-- Background Graphics -->
+<!-- Top Right Orange/Red Shape -->
+<svg class="accent-shape" style="top: -100px; right: -100px; width: 600px; height: 600px;" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M44.7,-76.4C58.9,-69.2,71.8,-59.1,81.6,-46.6C91.4,-34.1,98.1,-19.2,96.4,-4.8C94.7,9.6,84.6,23.5,74.2,35.6C63.8,47.7,53.1,58,40.9,65.8C28.7,73.6,15.1,78.9,0.8,77.5C-13.5,76.1,-28.3,68,-41.8,59.3C-55.3,50.6,-67.5,41.3,-75.8,29.1C-84.1,16.9,-88.5,1.8,-85.4,-11.9C-82.3,-25.6,-71.7,-37.9,-60.2,-46.9C-48.7,-55.9,-36.3,-61.6,-23.7,-69.6C-11.1,-77.6,1.7,-87.9,15.2,-87.6C28.7,-87.3,42.9,-76.4,44.7,-76.4Z" fill="#d32f2f" opacity="0.4" transform="translate(100 100)"></path>
+</svg>
+<svg class="accent-shape" style="top: -50px; right: -50px; width: 500px; height: 500px;" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M41.4,-70.6C53.6,-64.7,63.6,-54.6,71.2,-43.2C78.8,-31.8,84,-19.1,82.8,-6.9C81.6,5.3,74,17.1,65.6,27.8C57.2,38.5,48,48.1,37.3,55.4C26.6,62.7,14.4,67.7,1.3,65.4C-11.8,63.1,-25.8,53.5,-38.4,44.4C-51,35.3,-62.2,26.7,-69.3,14.7C-76.4,2.7,-79.4,-12.7,-74.6,-25.9C-69.8,-39.1,-57.2,-50.1,-43.8,-55.5C-30.4,-60.9,-16.2,-60.7,-2.4,-56.6C11.4,-52.5,29.2,-76.5,41.4,-70.6Z" fill="#ff6f00" opacity="0.4" transform="translate(100 100)"></path>
+</svg>
+<!-- Bottom Left Blue/Tech Shapes -->
+<svg class="accent-shape" style="bottom: -100px; left: -100px; width: 500px; height: 500px;" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M38.1,-63.9C49.3,-59.4,58.3,-48.9,65.8,-37.6C73.3,-26.3,79.3,-14.2,78.7,-2.3C78.1,9.6,70.9,21.3,62.6,31.8C54.3,42.3,44.9,51.6,34.2,57.9C23.5,64.2,11.5,67.5,-1.3,69.8C-14.1,72.1,-27.7,73.4,-39.8,68.2C-51.9,63,-62.5,51.3,-69.4,38.1C-76.3,24.9,-79.5,10.2,-76.9,-3.3C-74.3,-16.8,-65.9,-29.1,-56.2,-39.4C-46.5,-49.7,-35.5,-58,-23.7,-61.9C-11.9,-65.8,-0.7,-65.3,11.5,-64.5C23.7,-63.7,46.9,-62.7,38.1,-63.9Z" fill="#283593" opacity="0.3" transform="translate(100 100)"></path>
+</svg>
+<!-- Tech Grid Lines -->
+<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 40px 40px; opacity: 0.1;"></div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Header Info -->
+<div class="flex items-center justify-between mb-8 border-b border-gray-600 pb-4">
+<div class="flex items-center gap-3">
+<div class="bg-white p-2 rounded-lg">
+<i class="fas fa-university text-blue-900 text-2xl"></i>
+</div>
+<div>
+<p class="text-sm text-gray-300 font-bold uppercase tracking-wider m-0">University of Calcutta</p>
+<p class="text-xs text-gray-400 m-0">MCA (2 Years) </p>
+</div>
+</div>
+<div class="text-right">
+</div>
+</div>
+<!-- Title Section -->
+<div class="flex-1 flex flex-col justify-center">
+<div class="flex items-start gap-6 mb-6">
+<div class="bg-orange-600 p-4 rounded-xl shadow-lg mt-2">
+<i class="fas fa-fire-sensor text-white text-4xl"></i>
+</div>
+<div>
+<h1 class="text-6xl font-bold leading-tight mb-2 text-white drop-shadow-lg">
+                            IoT Based <span class="text-orange-400">Smart Fire</span><br/>
+                            Detection System
+                        </h1>
+<div class="flex items-center gap-3 mt-2">
+<span class="bg-blue-800 text-blue-100 text-sm font-semibold px-3 py-1 rounded-full border border-blue-600">Machine Learning</span>
+<span class="bg-red-800 text-red-100 text-sm font-semibold px-3 py-1 rounded-full border border-red-600">Immediate Alert</span>
+</div>
+</div>
+</div>
+<h2 class="text-2xl text-gray-200 font-light mt-4 pl-24 border-l-4 border-orange-500">
+                    With Prediction and Immediate Alert Logic
+                </h2>
+</div>
+<!-- Presenter Info (Footer) -->
+<div class="mt-auto glass-panel p-6 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div>
+<p class="text-gray-400 text-xs uppercase tracking-wide mb-1">Presented by</p>
+<p class="text-xl font-bold m-0">Snehashish Das   &nbsp;&nbsp;&nbsp;|:|&nbsp;&nbsp;&nbsp;    Sanju Debnath &nbsp;&nbsp;&nbsp;|:| &nbsp;&nbsp;&nbsp;Kushal Dalal</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+
+</div>
+<div class="text-right border-l border-gray-600 pl-8">
+<p class="text-gray-400 text-xs uppercase tracking-wide mb-1">Date</p>
+<p class="text-xl font-bold m-0 font-mono">05-02-2026</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Tech Decorative Icons floating -->
+<i class="fas fa-wifi absolute text-white opacity-10 text-6xl" style="top: 20%; right: 10%;"></i>
+<i class="fas fa-microchip absolute text-white opacity-10 text-5xl" style="bottom: 30%; left: 5%;"></i>
+<i class="fas fa-cloud-upload-alt absolute text-white opacity-10 text-4xl" style="top: 15%; left: 40%;"></i>
+</div>
+</body>
+</html>
